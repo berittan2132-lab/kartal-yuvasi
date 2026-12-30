@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kartal Yuvası | Hesabım</title>
+<link rel="stylesheet" href="Hesabım.css" />
+
+</head>
+
+<body>
+
+<!-- GİRİŞ EKRANI -->
+
+<section id="loginPage">
+
+    <div class="login-box">
+
+        <div class="logo">
+            KARTAL <span>YUVASI</span>
+        </div>
+
+        <p class="login-subtitle">
+            Hesabınıza giriş yapın veya hesap açın 
+        </p>
+
+        <h2>Üye Girişi (hesap açın)</h2>
+
+        <div id="loginMessage"></div>
+
+        <form id="loginForm">
+
+            <div class="form-group">
+                <label>Kullanıcı Adı</label>
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Kullanıcı adınızı girin"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Şifre</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Şifrenizi girin"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="login-btn">
+                GİRİŞ YAP
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- HESAP SAYFASI -->
+
+<section id="accountPage" class="hidden">
+
+    <header class="topbar">
+
+        <div class="topbar-logo">
+            KARTAL <span>YUVASI</span>
+        </div>
+
+        <button class="logout-btn" onclick="logout()">
+            Çıkış Yap
+        </button>
+
+    </header>
+
+    <main class="account-container">
+
+        <div class="welcome">
+            <h1>Hesabım</h1>
+            <p>Kişisel bilgilerinizi ve siparişlerinizi buradan yönetebilirsiniz.</p>
+        </div>
+
+        <div class="account-layout">
+
+            <!-- SOL MENÜ -->
+
+            <aside class="sidebar">
+
+                <div class="user-info">
+
+                    <div class="avatar" id="avatar">K</div>
+
+                    <h3 id="sideName">Kullanıcı</h3>
+
+                    <p id="sideUsername">@kullanici</p>
+
+                </div>
+
+                <button class="menu-item active"
+                    onclick="showSection('overview',this)">
+                    ◈ Genel Bakış
+                </button>
+
+                <button class="menu-item"
+                    onclick="showSection('profile',this)">
+                    ◉ Profil Bilgilerim
+                </button>
+
+                <button class="menu-item"
+                    onclick="showSection('orders',this)">
+                    ▣ Siparişlerim
+                </button>
+
+                <button class="menu-item"
+                    onclick="showSection('addresses',this)">
+                    ⌖ Adreslerim
+                </button>
+
+                <button class="menu-item"
+                    onclick="showSection('security',this)">
+                    ◈ Hesap Güvenliği
+                </button>
+
+            </aside>
+
+
+            <!-- SAĞ İÇERİK -->
+
+            <section class="content">
+
+                <!-- GENEL BAKIŞ -->
+
+                <div id="overview">
+
+                    <h2>Hoş Geldiniz!</h2>
+
+                    <p class="content-subtitle">
+                        Hesap özetiniz aşağıda yer almaktadır.
+                    </p>
+
+                    <div class="info-grid">
+
+                        <div class="info-card">
+                            <small>Ad Soyad</small>
+                            <strong id="overviewName">-</strong>
+                        </div>
+
+                        <div class="info-card">
+                            <small>Kullanıcı Adı</small>
+                            <strong id="overviewUsername">-</strong>
+                        </div>
+
+                        <div class="info-card">
+                            <small>Sipariş Sayısı</small>
+                            <strong>0 Sipariş</strong>
+                        </div>
+
+                        <div class="info-card">
+                            <small>Hesap Durumu</small>
+                            <strong>Aktif</strong>
+                        </div>
+
+                    </div>
+
+                    <button class="edit-btn"
+                        onclick="showSectionById('profile')">
+                        Profilimi Düzenle
+                    </button>
+
+                </div>
+
+
+                <!-- PROFİL -->
+
+                <div id="profile" class="hidden">
+
+                    <h2>Profil Bilgilerim</h2>
+
+                    <p class="content-subtitle">
+                        Kişisel bilgilerinizi düzenleyebilirsiniz.
+                    </p>
+
+                    <form class="profile-form" id="profileForm">
+
+                        <label>Ad Soyad</label>
+                        <input type="text" id="fullName" required>
+
+                        <label>Kullanıcı Adı</label>
+                        <input type="text" id="profileUsername" required>
+
+                        <button class="save-btn" type="submit">
+                            Değişiklikleri Kaydet
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- SİPARİŞLER -->
+
+                <div id="orders" class="hidden">
+
+                    <h2>Siparişlerim</h2>
+
+                    <p class="content-subtitle">
+                        Verdiğiniz siparişleri buradan takip edebilirsiniz.
+                    </p>
+
+                    <div class="empty-box">
+                        <h3>Henüz siparişiniz bulunmuyor.</h3>
+                        <p>Verdiğiniz siparişler burada görüntülenecektir.</p>
+                    </div>
+
+                </div>
+
+
+                <!-- ADRESLER -->
+
+                <div id="addresses" class="hidden">
+
+                    <h2>Adreslerim</h2>
+
+                    <p class="content-subtitle">
+                        Teslimat adresinizi kaydedebilirsiniz.
+                    </p>
+
+                    <div class="profile-form">
+
+                        <label>Adres Bilgisi</label>
+
+                        <textarea
+                            id="address"
+                            rows="5"
+                            placeholder="Adresinizi yazın..."
+                        ></textarea>
+
+                        <button class="save-btn" onclick="saveAddress()">
+                            Adresi Kaydet
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GÜVENLİK -->
+
+                <div id="security" class="hidden">
+
+                    <h2>Hesap Güvenliği</h2>
+
+                    <p class="content-subtitle">
+                        Hesap oturumunuz hakkında bilgiler.
+                    </p>
+
+                    <div class="info-card">
+                        <small>Oturum Durumu</small>
+                        <strong>Oturum Açık</strong>
+                    </div>
+
+                    <div class="info-card">
+                        <small>Giriş Yöntemi</small>
+                        <strong>Kullanıcı adı ile giriş</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</section>
+
+
+<script>
+
+// KULLANICI BİLGİLERİ 
+
+let user = JSON.parse(localStorage.getItem("kartalUser")) || null;
+
+
+// GİRİŞ İŞLEMİ 
+
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+
+    const message = document.getElementById("loginMessage");
+
+    if (!username || !password) {
+        message.textContent = "Lütfen tüm alanları doldurun.";
+        return;
+    }
+
+    user = {
+        name: username,
+        username: username
+    };
+
+    localStorage.setItem("kartalUser", JSON.stringify(user));
+
+    openAccount();
+
+});
+
+
+// HESAP SAYFASINI AÇ 
+
+function openAccount() {
+
+    if (!user) return;
+
+    document.getElementById("loginPage").classList.add("hidden");
+
+    document.getElementById("accountPage").classList.remove("hidden");
+
+    updateUserInfo();
+
+}
+
+
+// KULLANICI BİLGİLERİNİ GÜNCELLE
+
+function updateUserInfo() {
+
+    document.getElementById("sideName").textContent = user.name;
+
+    document.getElementById("sideUsername").textContent =
+        "@" + user.username;
+
+    document.getElementById("overviewName").textContent = user.name;
+
+    document.getElementById("overviewUsername").textContent =
+        user.username;
+
+    document.getElementById("fullName").value = user.name;
+
+    document.getElementById("profileUsername").value = user.username;
+
+    document.getElementById("avatar").textContent =
+        user.name.charAt(0).toUpperCase();
+
+}
+
+
+// MENÜ GEÇİŞLERİ
+
+function showSection(section, button) {
+
+    const sections = [
+        "overview",
+        "profile",
+        "orders",
+        "addresses",
+        "security"
+    ];
+
+    sections.forEach(function(id) {
+        document.getElementById(id).classList.add("hidden");
+    });
+
+    document.getElementById(section).classList.remove("hidden");
+
+    document.querySelectorAll(".menu-item").forEach(function(item) {
+        item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+}
+
+
+// PROFİLE GEÇİŞ 
+
+function showSectionById(id) {
+
+    const buttons = document.querySelectorAll(".menu-item");
+
+    showSection(id, buttons[1]);
+
+}
+
+
+// PROFİL KAYDETME
+
+document.getElementById("profileForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const newName = document.getElementById("fullName").value.trim();
+
+    const newUsername = document.getElementById("profileUsername").value.trim();
+
+    if (!newName || !newUsername) {
+        alert("Lütfen tüm alanları doldurun.");
+        return;
+    }
+
+    user.name = newName;
+    user.username = newUsername;
+
+    localStorage.setItem("kartalUser", JSON.stringify(user));
+
+    updateUserInfo();
+
+    alert("Profil bilgileriniz güncellendi.");
+
+});
+
+
+// ADRES KAYDETME
+
+function saveAddress() {
+
+    const address = document.getElementById("address").value.trim();
+
+    if (!address) {
+        alert("Lütfen adresinizi girin.");
+        return;
+    }
+
+    localStorage.setItem("kartalAddress", address);
+
+    alert("Adresiniz kaydedildi.");
+
+}
+
+
+// KAYITLI ADRESİ GETİR 
+
+document.getElementById("address").value =
+    localStorage.getItem("kartalAddress") || "";
+
+
+// ÇIKIŞ 
+
+function logout() {
+
+    localStorage.removeItem("kartalUser");
+
+    user = null;
+
+    document.getElementById("accountPage").classList.add("hidden");
+
+    document.getElementById("loginPage").classList.remove("hidden");
+
+    document.getElementById("loginForm").reset();
+
+    document.getElementById("loginMessage").textContent = "";
+
+}
+
+
+// SAYFA AÇILDIĞINDA OTURUM KONTROLÜ 
+
+if (user) {
+    openAccount();
+}
+
+</script>
+
+</body>
+</html>

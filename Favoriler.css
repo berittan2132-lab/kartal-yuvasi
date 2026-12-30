@@ -1,0 +1,124 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  margin: 0;
+  padding: 30px;
+}
+
+.favori-kutu {
+  max-width: 750px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.ust-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #eeeeee;
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+}
+
+.ust-bar h2 {
+  margin: 0;
+}
+
+.geri-btn {
+  text-decoration: none;
+  background: #000000;
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.favori-satir {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid #ececec;
+  gap: 15px;
+}
+
+.favori-sol {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.favori-sol img {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  background: #fafafa;
+  border: 1px solid #ececec;
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.favori-detay h3 {
+  margin: 0 0 6px 0;
+  font-size: 18px;
+}
+
+.favori-detay p {
+  margin: 0;
+  color: #b81616;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.favori-aksiyon {
+  display: flex;
+  gap: 10px;
+}
+
+.incele-btn {
+  text-decoration: none;
+  background: #b81616;
+  color: #ffffff;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+}
+
+.sil-btn {
+  background: #b81616;
+  color: #ffffff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.alt-bar {
+  margin-top: 22px;
+  text-align: right;
+}
+
+.temizle-btn {
+  background: #060606;
+  color: #ffffff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.bos-mesaj {
+  text-align: center;
+  padding: 40px 10px;
+  color: #ef3805;
+}

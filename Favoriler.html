@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Favorilerim - Kartal Yuvası</title>
+  <link rel="stylesheet" href="favoriler.css">
+</head>
+<body>
+
+  <div class="favori-kutu">
+    <div class="ust-bar">
+      <h2>Favorilerim</h2>
+      <a href="index.html" class="geri-btn">← Alışverişe Dön</a>
+    </div>
+
+    <div id="favoriListesi"></div>
+
+    <div class="alt-bar" id="favoriAltBar" style="display: none;">
+      <button class="temizle-btn" onclick="favorileriTemizle()">Favorileri Temizle</button>
+    </div>
+  </div>
+
+  <script>
+    function favorileriGetir() {
+      return JSON.parse(localStorage.getItem("kartalFavoriler")) || [];
+    }
+
+    function favorileriKaydet(liste) {
+      localStorage.setItem("kartalFavoriler", JSON.stringify(liste));
+      favorileriCiz();
+    }
+
+    function favoriSil(index) {
+      const liste = favorileriGetir();
+      liste.splice(index, 1);
+      favorileriKaydet(liste);
+    }
+
+    function favorileriTemizle() {
+      localStorage.removeItem("kartalFavoriler");
+      favorileriCiz();
+    }
+
+    function formatTL(tutar) {
+      return Number(tutar).toLocaleString("tr-TR") + " TL";
+    }
+
+    function favorileriCiz() {
+      const liste = favorileriGetir();
+      const alan = document.getElementById("favoriListesi");
+      const altBar = document.getElementById("favoriAltBar");
+
+      if (liste.length === 0) {
+        alan.innerHTML = '<div class="bos-mesaj">Henüz favori ürün eklemediniz.</div>';
+        altBar.style.display = "none";
+        return;
+      }
+
+      alan.innerHTML = "";
+
+      liste.forEach((urun, index) => {
+        const gorselHTML = urun.resim
+          ? `<img src="${urun.resim}" alt="${urun.ad}">`
+          : "";
+
+        alan.innerHTML += `
+          <div class="favori-satir">
+            <div class="favori-sol">
+              ${gorselHTML}
+              <div class="favori-detay">
+                <h3>${urun.ad}</h3>
+                <p>${urun.fiyat > 0 ? formatTL(urun.fiyat) : "Fiyat belirtilmedi"}</p>
+              </div>
+            </div>
+            <div class="favori-aksiyon">
+              <a href="KartalYuvası.html" class="incele-btn">Ürüne Git</a>
+              <button class="sil-btn" onclick="favoriSil(${index})">Kaldır</button>
+            </div>
+          </div>
+        `;
+      });
+
+      altBar.style.display = "block";
+    }
+
+    favorileriCiz();
+  </script>
+</body>
+</html>

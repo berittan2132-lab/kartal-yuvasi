@@ -1,0 +1,220 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    margin: 0;
+    padding: 30px;
+}
+
+.sepet-kutu {
+    max-width: 750px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.ust-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #eeeeee;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.ust-bar h2 {
+    margin: 0;
+}
+
+.geri-btn {
+    text-decoration: none;
+    background: #000000;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.urun-satir {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #ececec;
+    gap: 15px;
+}
+
+.urun-detay h3 {
+    margin: 0 0 6px 0;
+    font-size: 18px;
+}
+
+.urun-detay p {
+    margin: 0;
+    color: #555555;
+    font-size: 14px;
+}
+
+.adet-kontrol {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.adet-kontrol button {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #cccccc;
+    background: #fafafa;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.sil-btn {
+    background: #b81616;
+    color: #ffffff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.ozet {
+    margin-top: 25px;
+    text-align: right;
+}
+
+.toplam-fiyat {
+    font-size: 22px;
+    font-weight: bold;
+    color: #e41616;
+    margin-bottom: 12px;
+}
+
+.temizle-btn {
+    background: #fb4300;
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.bos-mesaj {
+    text-align: center;
+    padding: 40px 10px;
+    color: #fa3f00;
+}
+
+/* YENİ EKLENDİ: Satın Al butonu ve Modal tasarımları */
+.ozet-butonlar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.satin-al-btn {
+    background: #1a8f3e;
+    color: #ffffff;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.satin-al-btn:hover {
+    background: #147332;
+}
+
+.modal-arka-plan {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 15px;
+}
+
+.modal-kutu {
+    background: #ffffff;
+    width: 100%;
+    max-width: 450px;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.modal-baslik {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eeeeee;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.modal-baslik h3 {
+    margin: 0;
+}
+
+.modal-kapat {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #555555;
+}
+
+.form-grup {
+    margin-bottom: 14px;
+    text-align: left;
+}
+
+.form-grup label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.form-grup input,
+.form-grup textarea,
+.form-grup select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.onayla-btn {
+    width: 100%;
+    background: #1a8f3e;
+    color: #ffffff;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+.onayla-btn:hover {
+    background: #147332;
+}
+
+

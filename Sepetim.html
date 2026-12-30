@@ -1,0 +1,168 @@
+
+ <!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sepetim - Kartal Yuvası</title>
+    <link rel="stylesheet" href="Sepetim.css">
+</head>
+<body>
+
+    <div class="sepet-kutu">
+        <div class="ust-bar">
+            <h2>Sepetim</h2>
+            <a href="index.html" class="geri-btn">← Alışverişe Dön</a>
+        </div>
+
+        <div id="sepetListesi"></div>
+
+        <div class="ozet" id="sepetOzet" style="display: none;">
+            <div class="toplam-fiyat" id="toplamFiyat">Toplam: 0 TL</div>
+            <!-- Butonları yan yana hizalamak için kapsayıcı ve Satın Al butonu -->
+            <div class="ozet-butonlar">
+                <button class="temizle-btn" onclick="sepetiTemizle()">Sepeti Boşalt</button>
+                <button class="satin-al-btn" onclick="modalAc()">Satın Al</button>
+            </div>
+        </div>
+    </div>
+
+    <!--  Temel Bilgileri İsteyen Satın Al Modalı (Açılır Pencere) -->
+    <div class="modal-arka-plan" id="satinAlModal">
+        <div class="modal-kutu">
+            <div class="modal-baslik">
+                <h3>Sipariş Bilgileri</h3>
+                <button class="modal-kapat" onclick="modalKapat()">&times;</button>
+            </div>
+            <form id="siparisFormu" onsubmit="siparisiTamamla(event)">
+                <div class="form-grup">
+                    <label for="adSoyad">Ad Soyad</label>
+                    <input type="text" id="adSoyad" >
+                </div>
+                <div class="form-grup">
+                    <label for="telefon">Telefon Numarası</label>
+                    <input type="tel" id="telefon" >
+                </div>
+                <div class="form-grup">
+                    <label for="eposta">E-posta</label>
+                    <input type="email" id="eposta">
+                </div>
+                <div class="form-grup">
+                    <label for="adres">Teslimat Adresi</label>
+                    <textarea id="adres" rows="3" required placeholder="Mahalle, sokak, bina no, ilçe/il"></textarea>
+                </div>
+                <div class="form-grup">
+                    <label for="odeme">Ödeme Yöntemi</label>
+                    <select id="odeme" required>
+                        <option value="Kapıda Ödeme">Kapıda Ödeme</option>
+                        <option value="Havale / EFT">Havale / EFT</option>
+                    </select>
+                </div>
+                <button type="submit" class="onayla-btn">Siparişi Tamamla</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function sepetiGetir() {
+            return JSON.parse(localStorage.getItem("kartalSepet")) || [];
+        }
+
+        function sepetiKaydet(sepet) {
+            localStorage.setItem("kartalSepet", JSON.stringify(sepet));
+            sepetiCiz();
+        }
+
+        function adetDegistir(index, fark) {
+            const sepet = sepetiGetir();
+            if (!sepet[index]) return;
+
+            sepet[index].adet += fark;
+            if (sepet[index].adet <= 0) {
+                sepet.splice(index, 1);
+            }
+            sepetiKaydet(sepet);
+        }
+
+        function urunSil(index) {
+            const sepet = sepetiGetir();
+            sepet.splice(index, 1);
+            sepetiKaydet(sepet);
+        }
+
+        function sepetiTemizle() {
+            localStorage.removeItem("kartalSepet");
+            sepetiCiz();
+        }
+
+        function formatTL(tutar) {
+            return tutar.toLocaleString("tr-TR") + " TL";
+        }
+
+        function sepetiCiz() {
+            const sepet = sepetiGetir();
+            const listeAlani = document.getElementById("sepetListesi");
+            const ozetAlani = document.getElementById("sepetOzet");
+            const toplamAlani = document.getElementById("toplamFiyat");
+
+            if (sepet.length === 0) {
+                listeAlani.innerHTML = '<div class="bos-mesaj">Sepetiniz şu anda boş.</div>';
+                ozetAlani.style.display = "none";
+                return;
+            }
+
+            let toplam = 0;
+            listeAlani.innerHTML = "";
+
+            sepet.forEach((urun, index) => {
+                const araToplam = urun.fiyat * urun.adet;
+                toplam += araToplam;
+
+                listeAlani.innerHTML += `
+                <div class="urun-satir">
+                    <div class="urun-detay">
+                        <h3>${urun.ad}</h3>
+                        <p>Beden: <strong>${urun.beden}</strong> | Birim Fiyat: ${formatTL(urun.fiyat)}</p>
+                    </div>
+                    <div class="adet-kontrol">
+                        <button onclick="adetDegistir(${index}, -1)">-</button>
+                        <span>${urun.adet}</span>
+                        <button onclick="adetDegistir(${index}, 1)">+</button>
+                    </div>
+                    <div>
+                        <strong>${formatTL(araToplam)}</strong>
+                    </div>
+                    <button class="sil-btn" onclick="urunSil(${index})">Sil</button>
+                </div>
+                `;
+            });
+
+            toplamAlani.textContent = "Toplam: " + formatTL(toplam);
+            ozetAlani.style.display = "block";
+        }
+
+        // Modal açma, kapatma ve sipariş tamamlama fonksiyonları 
+        function modalAc() {
+            document.getElementById("satinAlModal").style.display = "flex";
+        }
+
+        function modalKapat() {
+            document.getElementById("satinAlModal").style.display = "none";
+        }
+
+        function siparisiTamamla(event) {
+            event.preventDefault();
+            const adSoyad = document.getElementById("adSoyad").value.trim();
+            const odeme = document.getElementById("odeme").value;
+
+            alert("Teşekkürler " + adSoyad + "! Siparişiniz alındı.\nÖdeme Yöntemi: " + odeme);
+
+            document.getElementById("siparisFormu").reset();
+            modalKapat();
+            sepetiTemizle();
+        }
+
+        sepetiCiz();
+    </script>
+</body>
+</html>

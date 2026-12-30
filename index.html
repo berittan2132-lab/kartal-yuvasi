@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kartal Yuvası</title>
+  <link rel="stylesheet" href="stil.css" />
+</head>
+<body>
+  <div class="sablon">
+    <div class="logo">
+      <img src="icon/Logo.png" width="105" alt="Kartal Yuvası Logo" />
+    </div>
+
+    <div class="banner">
+      <img src="icon/Aramızdaki asalet yüreğimizdeki cesaret.png" width="480" alt="Kartal Yuvası Banner" />
+    </div>
+
+    <div class="menu">
+      <ul>
+        <li>
+          <a href="#">Erkek</a>
+          <ul>
+            <li><a href="#" onclick="fotografDegistir('erkek-tshirt')">T-shirt</a></li>
+            <li><a href="#" onclick="fotografDegistir('erkek-sweatshirt')">Sweatshirt</a></li>
+            <li><a href="#" onclick="fotografDegistir('erkek-mont')">Mont/Ceket</a></li>
+            <li><a href="#" onclick="fotografDegistir('erkek-kot')">Kot</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <a href="#">Kadın</a>
+          <ul>
+            <li><a href="#" onclick="fotografDegistir('kadin-tshirt')">T-shirt</a></li>
+            <li><a href="#" onclick="fotografDegistir('kadin-sweatshirt')">Sweatshirt</a></li>
+            <li><a href="#" onclick="fotografDegistir('kadin-mont')">Mont/Ceket</a></li>
+            <li><a href="#" onclick="fotografDegistir('kadin-kot')">Kot</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <a href="#">Çocuk ve Bebek</a>
+          <ul>
+            <li><a href="#" onclick="fotografDegistir('cocuk-tshirt')">T-shirt</a></li>
+            <li><a href="#" onclick="fotografDegistir('cocuk-sweatshirt')">Sweatshirt</a></li>
+            <li><a href="#" onclick="fotografDegistir('cocuk-mont')">Mont/Ceket</a></li>
+            <li><a href="#" onclick="fotografDegistir('cocuk-kot')">Kot</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <a href="#">Aksesuar</a>
+          <ul>
+            <li><a href="#" onclick="fotografDegistir('taki')">Takı</a></li>
+            <li><a href="#" onclick="fotografDegistir('giysi')">Giysi</a></li>
+            <li><a href="#" onclick="fotografDegistir('esya')">Ev Eşyaları</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <a href="#">Forma</a>
+          <ul>
+            <li><a href="#" onclick="fotografDegistir('ozelforma')">Özel Forma</a></li>
+            <li><a href="#" onclick="fotografDegistir('forma')">Forma</a></li>
+            <li><a href="#" onclick="fotografDegistir('sort')">Şort</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="sosyal" aria-label="Hesap ve Alışveriş">
+      <a href="Hesabım.html" title="Hesabım">
+        <img src="icon/hesap.png" alt="Hesabım" />
+      </a>
+      <a href="Favoriler.html" title="Favorilerim">
+        <img src="icon/favori.png" alt="Favoriler" />
+      </a>
+      <a href="Sepetim.html" title="Sepetim">
+        <img src="icon/sepet.png" alt="Sepetim" />
+      </a>
+    </div>
+
+    <div class="slider">
+      <div class="slayt aktif">
+        <img src="icon/kupa indirim.png" alt="Banner 1" />
+      </div>
+      <div class="slayt">
+        <img src="icon/indirim-top.png" alt="Banner 2" />
+      </div>
+      <div class="slayt">
+        <img src="icon/albüm indirim.png" alt="Banner 3" />
+      </div>
+
+      <div class="slider-kontrol">
+        <button type="button" onclick="degistir(-1)" aria-label="Önceki Slayt">&lt;</button>
+        <button type="button" onclick="degistir(1)" aria-label="Sonraki Slayt">&gt;</button>
+        <span id="sayac">1 / 3</span>
+      </div>
+    </div>
+
+    <!-- Ürünlerin Gösterildiği Yer -->
+    <div id="ana-icerik" class="urun-alani">
+      <img src="icon/kupa.png" alt="Kupa" data-fiyat="499" />
+      <img src="icon/futboltop.png" alt="Futbol Topu" data-fiyat="899" />
+      <img src="icon/albüm.png" alt="Albüm" data-fiyat="1299" />
+    </div>
+
+    <!-- Ürün İncele ve Favori Butonları -->
+    <div class="button-gurubu">
+      <div class="button-alani">
+        <button type="button" class="urun-incele" onclick="urunAc(0)">Ürünü İncele</button>
+        <button type="button" class="favori-btn" data-index="0" onclick="favoriDegistir(this)" aria-label="1. Ürünü Favorilere Ekle">
+          <svg viewBox="0 0 24 24" class="kalp-ikon" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="button-alani">
+        <button type="button" class="urun-incele" onclick="urunAc(1)">Ürünü İncele</button>
+        <button type="button" class="favori-btn" data-index="1" onclick="favoriDegistir(this)" aria-label="2. Ürünü Favorilere Ekle">
+          <svg viewBox="0 0 24 24" class="kalp-ikon" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="button-alani">
+        <button type="button" class="urun-incele" onclick="urunAc(2)">Ürünü İncele</button>
+        <button type="button" class="favori-btn" data-index="2" onclick="favoriDegistir(this)" aria-label="3. Ürünü Favorilere Ekle">
+          <svg viewBox="0 0 24 24" class="kalp-ikon" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Ürün Penceresi -->
+    <div id="urunPencere" class="pencere" role="dialog" aria-modal="true" aria-labelledby="modalBaslik">
+      <div class="urun-kart">
+        <button type="button" class="kapat" onclick="urunKapat()" aria-label="Pencereyi Kapat">&times;</button>
+        <div class="urun-bilgi">
+          <h2 id="modalBaslik">Ürün</h2>
+          <p class="fiyat">1.299 TL</p>
+          <label for="beden">Beden Seçiniz:</label>
+          <select id="beden">
+            <option value="">Beden seçin</option>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+            <option value="XXL">XXL</option>
+          </select>
+          <button type="button" class="sepet-btn" onclick="sepeteEkle()">Sepete Ekle</button>
+          <p id="mesaj" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function fotografDegistir(kategori) {
+        const alan = document.getElementById("ana-icerik");
+        if (!alan) return;
+
+        // Erkek Giysi
+        if (kategori === "erkek-tshirt") {
+          alan.innerHTML =
+            '<img src="icon/E T-shirt1.png" alt="Erkek T-shirt 1" data-fiyat="799" />' +
+            '<img src="icon/E T-shirt2.png" alt="Erkek T-shirt 2" data-fiyat="799" />' +
+            '<img src="icon/E T-shirt3.png" alt="Erkek T-shirt 3" data-fiyat="849" />';
+        } else if (kategori === "erkek-sweatshirt") {
+          alan.innerHTML =
+            '<img src="icon/E Sweatshirt1.png" alt="Erkek Sweatshirt 1" data-fiyat="1299" />' +
+            '<img src="icon/E Sweatshirt2.png" alt="Erkek Sweatshirt 2" data-fiyat="1299" />' +
+            '<img src="icon/E Sweatshirt3.png" alt="Erkek Sweatshirt 3" data-fiyat="1349" />';
+        } else if (kategori === "erkek-mont") {
+          alan.innerHTML =
+            '<img src="icon/E Mont-Ceket1.png" alt="Erkek Mont 1" data-fiyat="2199" />' +
+            '<img src="icon/E Mont-Ceket2.png" alt="Erkek Mont 2" data-fiyat="2299" />' +
+            '<img src="icon/E Mont-Ceket3.png" alt="Erkek Mont 3" data-fiyat="2499" />';
+        } else if (kategori === "erkek-kot") {
+          alan.innerHTML =
+            '<img src="icon/E Kot1.png" alt="Erkek Kot 1" data-fiyat="1199" />' +
+            '<img src="icon/E Kot2.png" alt="Erkek Kot 2" data-fiyat="1199" />' +
+            '<img src="icon/E Kot3.png" alt="Erkek Kot 3" data-fiyat="1249" />';
+
+          // Kadın Giysi
+        } else if (kategori === "kadin-tshirt") {
+          alan.innerHTML =
+            '<img src="icon/K T-shirt1.png" alt="Kadın T-shirt 1" data-fiyat="749" />' +
+            '<img src="icon/K T-shirt2.png" alt="Kadın T-shirt 2" data-fiyat="749" />' +
+            '<img src="icon/K T-shirt3.png" alt="Kadın T-shirt 3" data-fiyat="799" />';
+        } else if (kategori === "kadin-sweatshirt") {
+          alan.innerHTML =
+            '<img src="icon/k Sweatshirt1.png" alt="Kadın Sweatshirt 1" data-fiyat="1249" />' +
+            '<img src="icon/k Sweatshirt2.png" alt="Kadın Sweatshirt 2" data-fiyat="1249" />' +
+            '<img src="icon/k Sweatshirt3.png" alt="Kadın Sweatshirt 3" data-fiyat="1299" />';
+        } else if (kategori === "kadin-mont") {
+          alan.innerHTML =
+            '<img src="icon/k Mont-Ceket1.png" alt="Kadın Mont 1" data-fiyat="2099" />' +
+            '<img src="icon/k Mont-Ceket2.png" alt="Kadın Mont 2" data-fiyat="2199" />' +
+            '<img src="icon/k Mont-Ceket3.png" alt="Kadın Mont 3" data-fiyat="2299" />';
+        } else if (kategori === "kadin-kot") {
+          alan.innerHTML =
+            '<img src="icon/k Kot1.png" alt="Kadın Kot 1" data-fiyat="1149" />' +
+            '<img src="icon/k Kot2.png" alt="Kadın Kot 2" data-fiyat="1149" />' +
+            '<img src="icon/k Kot3.png" alt="Kadın Kot 3" data-fiyat="1199" />';
+
+          // Çocuk Giysi
+        } else if (kategori === "cocuk-tshirt") {
+          alan.innerHTML =
+            '<img src="icon/Ç T-shirt1.png" alt="Çocuk T-shirt 1" data-fiyat="599" />' +
+            '<img src="icon/Ç T-shirt2.png" alt="Çocuk T-shirt 2" data-fiyat="599" />' +
+            '<img src="icon/Ç T-shirt3.png" alt="Çocuk T-shirt 3" data-fiyat="649" />';
+        } else if (kategori === "cocuk-sweatshirt") {
+          alan.innerHTML =
+            '<img src="icon/Ç Sweatshirt1.png" alt="Çocuk Sweatshirt 1" data-fiyat="999" />' +
+            '<img src="icon/Ç Sweatshirt2.png" alt="Çocuk Sweatshirt 2" data-fiyat="999" />' +
+            '<img src="icon/Ç Sweatshirt3.png" alt="Çocuk Sweatshirt 3" data-fiyat="1049" />';
+        } else if (kategori === "cocuk-mont") {
+          alan.innerHTML =
+            '<img src="icon/Ç Mont-Ceket1.png" alt="Çocuk Mont 1" data-fiyat="1699" />' +
+            '<img src="icon/Ç Mont-Ceket2.png" alt="Çocuk Mont 2" data-fiyat="1799" />' +
+            '<img src="icon/Ç Mont-Ceket3.png" alt="Çocuk Mont 3" data-fiyat="1899" />';
+        } else if (kategori === "cocuk-kot") {
+          alan.innerHTML =
+            '<img src="icon/Ç Kot1.png" alt="Çocuk Kot 1" data-fiyat="899" />' +
+            '<img src="icon/Ç Kot2.png" alt="Çocuk Kot 2" data-fiyat="899" />' +
+            '<img src="icon/Ç Kot3.png" alt="Çocuk Kot 3" data-fiyat="949" />';
+
+          // Aksesuar
+        } else if (kategori === "taki") {
+          alan.innerHTML =
+            '<img src="icon/Takı1.png" alt="Takı 1" data-fiyat="399" />' +
+            '<img src="icon/Takı2.png" alt="Takı 2" data-fiyat="449" />' +
+            '<img src="icon/Takı3.png" alt="Takı 3" data-fiyat="499" />';
+        } else if (kategori === "giysi") {
+          alan.innerHTML =
+            '<img src="icon/Giyim2.png" alt="Giysi 1" data-fiyat="899" />' +
+            '<img src="icon/Giysi1.png" alt="Giysi 2" data-fiyat="849" />' +
+            '<img src="icon/Giysi3.png" alt="Giysi 3" data-fiyat="949" />';
+        } else if (kategori === "esya") {
+          alan.innerHTML =
+            '<img src="icon/Ev Eşyası1.png" alt="Ev Eşyası 1" data-fiyat="699" />' +
+            '<img src="icon/Ev Eşyası2.png" alt="Ev Eşyası 2" data-fiyat="749" />' +
+            '<img src="icon/Ev Eşyası3.png" alt="Ev Eşyası 3" data-fiyat="799" />';
+
+          // Forma
+        } else if (kategori === "ozelforma") {
+          alan.innerHTML =
+            '<img src="icon/BeyazForma.png" alt="Beyaz Özel Forma" data-fiyat="1599" />' +
+            '<img src="icon/SiyahForma.png" alt="Siyah Özel Forma" data-fiyat="1599" />' +
+            '<img src="icon/Sweatshirt.jpg" alt="Özel Koleksiyon Sweatshirt" data-fiyat="1499" />';
+        } else if (kategori === "forma") {
+          alan.innerHTML =
+            '<img src="icon/Forma1.png" alt="Forma 1" data-fiyat="1399" />' +
+            '<img src="icon/Forma2.png" alt="Forma 2" data-fiyat="1399" />' +
+            '<img src="icon/Forma3.png" alt="Forma 3" data-fiyat="1449" />';
+        } else if (kategori === "sort") {
+          alan.innerHTML =
+            '<img src="icon/Şort1.png" alt="Şort 1" data-fiyat="699" />' +
+            '<img src="icon/Şort2.png" alt="Şort 2" data-fiyat="699" />' +
+            '<img src="icon/Şort3.png" alt="Şort 3" data-fiyat="749" />';
+        }
+
+        document.querySelectorAll(".favori-btn").forEach((btn) => btn.classList.remove("aktif"));
+      }
+
+      // Banner alanı
+      let aktifSlayt = 0;
+      const slaytlar = document.querySelectorAll(".slayt");
+      let zamanlayici;
+
+      function goster(index) {
+        if (!slaytlar.length) return;
+        slaytlar[aktifSlayt].classList.remove("aktif");
+        aktifSlayt = (index + slaytlar.length) % slaytlar.length;
+        slaytlar[aktifSlayt].classList.add("aktif");
+
+        const sayacEl = document.getElementById("sayac");
+        if (sayacEl) {
+          sayacEl.textContent = `${aktifSlayt + 1} / ${slaytlar.length}`;
+        }
+      }
+
+      function degistir(yon) {
+        goster(aktifSlayt + yon);
+        zamanlayiciyiBaslat();
+      }
+
+      function zamanlayiciyiBaslat() {
+        clearInterval(zamanlayici);
+        zamanlayici = setInterval(() => {
+          goster(aktifSlayt + 1);
+        }, 4000);
+      }
+
+      zamanlayiciyiBaslat();
+
+      // Favori butonu
+      function favoriDegistir(buton) {
+        buton.classList.toggle("aktif");
+
+        const sira = Number(buton.dataset.index || 0);
+        const gorseller = document.querySelectorAll("#ana-icerik img");
+        const seciliGorsel = gorseller[sira] || gorseller[0];
+
+        const resimSrc = seciliGorsel ? seciliGorsel.getAttribute("src") : "";
+        const urunAdi =
+          seciliGorsel?.getAttribute("alt")?.trim() ||
+          (resimSrc
+            ? decodeURIComponent(resimSrc.split("/").pop().replace(/\.[^/.]+$/, ""))
+            : `Ürün ${sira + 1}`);
+
+        const fiyat = Number(seciliGorsel?.dataset.fiyat) || 1299;
+
+        let favoriler = JSON.parse(localStorage.getItem("kartalFavoriler")) || [];
+        const mevcutIndex = favoriler.findIndex((item) => item.ad === urunAdi);
+
+        if (buton.classList.contains("aktif")) {
+          if (mevcutIndex === -1) {
+            favoriler.push({ ad: urunAdi, fiyat, resim: resimSrc });
+          }
+        } else if (mevcutIndex !== -1) {
+          favoriler.splice(mevcutIndex, 1);
+        }
+
+        localStorage.setItem("kartalFavoriler", JSON.stringify(favoriler));
+      }
+
+      // Ürün penceresi
+      function urunAc(sira = 0) {
+        const pencere = document.getElementById("urunPencere");
+        const bedenEl = document.getElementById("beden");
+        const mesajEl = document.getElementById("mesaj");
+        const baslikEl = document.querySelector("#urunPencere .urun-bilgi h2");
+        const fiyatEl = document.querySelector("#urunPencere .urun-bilgi .fiyat");
+
+        const gorseller = document.querySelectorAll("#ana-icerik img");
+        const seciliGorsel = gorseller[sira] || gorseller[0];
+
+        if (seciliGorsel && baslikEl) {
+          baslikEl.textContent = seciliGorsel.getAttribute("alt")?.trim() || "Ürün";
+        }
+
+        if (seciliGorsel && fiyatEl) {
+          const fiyatDegeri = Number(seciliGorsel.dataset.fiyat) || 1299;
+          fiyatEl.textContent = `${fiyatDegeri.toLocaleString("tr-TR")} TL`;
+        }
+
+        if (bedenEl) bedenEl.value = "";
+        if (mesajEl) mesajEl.innerHTML = "";
+        if (pencere) pencere.style.display = "flex";
+      }
+
+      function urunKapat() {
+        const pencere = document.getElementById("urunPencere");
+        const bedenEl = document.getElementById("beden");
+        const mesajEl = document.getElementById("mesaj");
+
+        if (pencere) pencere.style.display = "none";
+        if (bedenEl) bedenEl.value = "";
+        if (mesajEl) mesajEl.innerHTML = "";
+      }
+
+      document.getElementById("urunPencere")?.addEventListener("click", (e) => {
+        if (e.target.id === "urunPencere") {
+          urunKapat();
+        }
+      });
+
+      function sepeteEkle() {
+        const bedenKutusu = document.getElementById("beden");
+        const mesajKutusu = document.getElementById("mesaj");
+        if (!bedenKutusu || !mesajKutusu) return;
+
+        const beden = bedenKutusu.value;
+        if (!beden) {
+          mesajKutusu.innerHTML = '<span class="hata-mesaj">Lütfen bir beden seçiniz!</span>';
+          return;
+        }
+
+        const urunBasligi = document.querySelector("#urunPencere .urun-bilgi h2");
+        const urunFiyati = document.querySelector("#urunPencere .urun-bilgi .fiyat");
+
+        const urunAdi = urunBasligi?.textContent.trim() || "Beşiktaş Taraftar Forması";
+        const fiyatMetni = urunFiyati?.textContent || "1299";
+        const birimFiyat = Number(fiyatMetni.replace(/[^0-9]/g, "")) || 1299;
+
+        const sepet = JSON.parse(localStorage.getItem("kartalSepet")) || [];
+        const mevcutUrun = sepet.find(
+          (item) => item.ad === urunAdi && item.beden === beden
+        );
+
+        if (mevcutUrun) {
+          mevcutUrun.adet += 1;
+        } else {
+          sepet.push({
+            ad: urunAdi,
+            beden,
+            fiyat: birimFiyat,
+            adet: 1
+          });
+        }
+
+        localStorage.setItem("kartalSepet", JSON.stringify(sepet));
+
+        mesajKutusu.innerHTML =
+          `<span class="basari-mesaj">Sepete eklendi (<b>${beden}</b>)</span> — ` +
+          `<a href="Sepetim.html">Sepete Git</a>`;
+        bedenKutusu.value = "";
+      }
+    </script>
+  </div>
+</body>
+</html>
