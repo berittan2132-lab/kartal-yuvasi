@@ -120,12 +120,17 @@
 
                 <button class="menu-item"
                     onclick="showSection('addresses',this)">
-                    ⌖ Adreslerim
+                     ◉ Adreslerim
                 </button>
 
                 <button class="menu-item"
                     onclick="showSection('security',this)">
                     ◈ Hesap Güvenliği
+                </button>
+
+                 <button class="menu-item"
+                    onclick="showSection('iletisim',this)">
+                    ▣ Yardım ve destek
                 </button>
 
             </aside>
@@ -248,7 +253,41 @@
 
                     </div>
 
+
                 </div>
+
+
+
+
+                 <!-- iletişim -->
+
+                <div id="iletisim" class="hidden">
+
+                    <h2>Yardım ve destek </h2>
+
+                    <p class="content-subtitle">
+                        BİZE ULAŞIN (0555 555 55 55)
+                    </p>
+
+                    <div class="profile-form">
+
+                        <label>Mesaj kutusu</label>
+
+                        <textarea
+                            id="iletissim"
+                            rows="5"
+                            placeholder="Lütfen mesaj yazınız"
+                        ></textarea>
+
+                        <button class="save-btn" onclick="saveiletisim()">
+                            Gönder
+                        </button>
+
+                    </div>
+
+
+                </div>
+
 
 
                 <!-- GÜVENLİK -->
@@ -365,7 +404,8 @@ function showSection(section, button) {
         "profile",
         "orders",
         "addresses",
-        "security"
+        "security",
+        "iletisim"
     ];
 
     sections.forEach(function(id) {
@@ -435,14 +475,29 @@ function saveAddress() {
     localStorage.setItem("kartalAddress", address);
 
     alert("Adresiniz kaydedildi.");
-
+   
 }
-
-
 // KAYITLI ADRESİ GETİR 
 
 document.getElementById("address").value =
     localStorage.getItem("kartalAddress") || "";
+
+
+// İLETİŞİM
+
+function saveiletisim() {
+
+    const iletissim = document.getElementById("iletissim").value.trim();
+
+    if (!iletissim) {
+        alert("Lütfen mesaj girin.");
+        return;
+    }
+
+    alert("Mesajınız iletilmiştir.");
+     document.getElementById("iletissim").value = "";
+
+}
 
 
 // ÇIKIŞ 
